@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="styles.css"/>
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <style>
 /* Landing-specific */
@@ -388,6 +388,26 @@
   .hero-ctas label { font-size: 11px; }
   .hero-ctas p { font-size: 11px; text-align: center; }
 }
+
+/* ── 2026 refresh ── */
+.hero-h1 { font-weight:400; line-height:1.02; padding-bottom:.08em; background:linear-gradient(180deg,#f8fafc 30%,#c3d0dc 100%); -webkit-background-clip:text; background-clip:text; filter:drop-shadow(0 2px 18px rgba(0,0,0,.8)); text-shadow:none; }
+.hero-sub { color:#d5dee8; }
+.section-title { line-height:1.12; padding-bottom:.08em; background:linear-gradient(180deg,#f8fafc,#bcc9d6); -webkit-background-clip:text; background-clip:text; }
+.hero-overlay { background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 45%,transparent 70%), linear-gradient(180deg,transparent 60%,#000 100%); }
+.hero-ctas .signup-controls button { background:#34d399 !important; border-color:#34d399 !important; color:#03150e !important; box-shadow:none !important; }
+.hero-ctas label { text-transform:none !important; letter-spacing:0 !important; }
+.brand-name { font-family:var(--font); font-size:16px; font-weight:600; letter-spacing:-.01em; color:var(--text); }
+.nav-cta { height:36px; padding:0 16px; border-radius:var(--r-sm); border:1px solid rgba(52,211,153,.5); background:transparent; color:var(--em-bright); font-size:13px; font-weight:600; }
+.nav-cta:hover, .nav-cta:focus-visible { background:var(--em-veil-2); }
+.nav-links button:hover { color:var(--text) !important; }
+.text-content a { color:var(--em-bright); text-decoration:underline; }
+@media (max-width:768px) {
+  .topnav-inner .brand { display:flex !important; }
+  .topnav-inner { justify-content:space-between !important; gap:4px !important; padding:0 8px !important; }
+  .brand-name, .nav-right { display:none; }
+  .hero-overlay { background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.82) 58%,#000 100%); }
+  .hero-h1 { font-size:38px !important; }
+}
 </style>
 </head>
 <body>
@@ -405,6 +425,15 @@ function LandingPage() {
   const initialSection = new URLSearchParams(window.location.search).get('section') || 'home';
   const [activeSection, setActiveSection] = useState(initialSection);
   const [formStatus, setFormStatus] = useState({});
+  const [isPhone, setIsPhone] = useState(() => window.matchMedia('(max-width:768px)').matches);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  useEffect(() => {
+    const query = window.matchMedia('(max-width:768px)');
+    const onChange = () => setIsPhone(query.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -462,8 +491,8 @@ function LandingPage() {
       <nav className="topnav" style={{ background: 'rgba(3,5,10,0.95)' }}>
         <div className="topnav-inner" style={{ height: "60px" }}>
           <a href="index.html" className="brand" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <img src="assets/mv1-logo.png" alt="Metallic V1" style={{ height: '32px', width: 'auto' }} />
-            <span style={{ display: 'none' }}>METALLIC</span>
+            <img src="assets/mv1-mark.png" alt="" width="38" height="38" />
+            <span className="brand-name">Metallic.V1</span>
           </a>
           <div className="nav-links">
             {navLinks.map((link) =>
@@ -492,7 +521,7 @@ function LandingPage() {
             )}
           </div>
           <div className="nav-right">
-            <span className="nav-pill"><span className="dot" style={{ backgroundColor: "rgb(255, 84, 142)" }} />Live</span>
+            <button type="button" className="nav-cta" onClick={() => { navigateSection('home'); setTimeout(() => document.querySelector('.signup-form input')?.focus({ preventScroll: true }), 0); }}>Join waitlist</button>
           </div>
         </div>
       </nav>
@@ -503,19 +532,10 @@ function LandingPage() {
         <>
             <div className="hero-wrap">
               <div className="hero-video-bg">
-                <video className="hero-video-desktop" autoPlay loop muted playsInline preload="metadata" onCanPlay={(e) => { e.currentTarget.muted = true; e.currentTarget.play().catch(() => {}); }}>
-                  <source src="assets/hero.mp4" type="video/mp4" />
-                </video>
-                <video className="hero-video-mobile" autoPlay loop muted playsInline preload="metadata" onCanPlay={(e) => { e.currentTarget.muted = true; e.currentTarget.play().catch(() => {}); }}>
-                  <source src="assets/hero-mobile.mp4" type="video/mp4" />
-                </video>
+                <video key={isPhone ? 'm' : 'd'} className={isPhone ? 'hero-video-mobile' : 'hero-video-desktop'} src={isPhone ? 'assets/hero-mobile.mp4' : 'assets/hero.mp4'} autoPlay={!reduceMotion} loop muted playsInline preload="auto" aria-hidden="true" onCanPlay={(e) => { if (reduceMotion) return; e.currentTarget.muted = true; e.currentTarget.play().catch(() => {}); }} />
               </div>
               <div className="hero-overlay" />
               <div className="hero-inner" style={{ position: "relative", zIndex: 2 }}>
-                <div className="hero-tag">
-                  <span className="live-dot" />
-                  METALLIC.V1 · LIVE
-                </div>
                 <h1 className="hero-h1">
                   Synthetic Executive<br />
                   Intelligence
@@ -533,6 +553,8 @@ function LandingPage() {
                       type="email"
                       name="email"
                       required
+                      aria-label="Email address"
+                      autoComplete="email"
                       placeholder="Enter your email"
                       style={{
                         flex: 1,
@@ -574,7 +596,7 @@ function LandingPage() {
                         {formStatus.waitlist === 'sending' ? 'Sending...' : 'Join Now'}
                       </button>
                     </div>
-                    <p style={{ fontSize: '12px', color: 'var(--text-mute)', margin: '0' }}>
+                    <p aria-live="polite" style={{ fontSize: '13px', color: 'var(--text-dim)', margin: '0' }}>
                       {formStatus.waitlist === 'sent' ? 'You are on the waitlist.' : formStatus.waitlist === 'error' ? 'Submission failed. Try again in a moment.' : 'Be first to access Synthetic Executive Intelligence'}
                     </p>
                   </form>
@@ -599,10 +621,10 @@ function LandingPage() {
 
             <div className="products-list" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '80px', marginBottom: '60px' }}>
               {[
-              { id: 'metallic', name: 'Metallic.V1', subtitle: 'Elite Cognitive Builder', tag: 'Private Build', image: 'assets/product-metallic.png', description: 'Private cognitive intelligence platform. Design, build, deploy, and scale custom AI agents and advanced applications in one unified intelligence platform.', features: ['Build Intelligence', 'Automate Workflows', 'Scale Operations', 'Private & Secure'], reverse: false },
-              { id: 'fluentbridge', name: 'FluentBridge', subtitle: 'Language Learning Platform', tag: 'Education', image: 'assets/product-fluentbridge.png', description: 'Learn English. Speak with Confidence. Interactive language learning with AI-powered conversation practice, progress tracking, and personalized curriculum.', features: ['AI Conversations', 'Real-time Feedback', 'Progress Tracking', 'Multilingual Support'], reverse: true },
-              { id: 'zouk', name: 'Zouk', subtitle: 'Skills & Agents System', tag: 'Workflow Automation', image: 'assets/product-zouk.png', description: 'AI workflow operating system. 200+ active skills, 60+ specialized agents, and 150+ customizable workflows. Automate complexity and drive outcomes with precision.', features: ['Skill Library', 'Agent Network', 'Workflow Builder', 'Execution Engine'], reverse: false },
-              { id: 'naughtypilot', name: 'Naughty Pilot', subtitle: 'Adult Traffic Software', tag: 'Monetization', image: 'assets/product-naughtypilot.png', description: 'Premium adult-growth infrastructure. Advanced targeting, high-converting campaigns, and real-time analytics. More traffic, more leads, more revenue.', features: ['Traffic Generation', 'High-Converting Funnels', 'Precise Targeting', 'Maximized ROI'], reverse: true }].
+              { id: 'metallic', name: 'Metallic.V1', subtitle: 'Elite Cognitive Builder', tag: 'Private Build', image: 'assets/product-metallic.jpg', description: 'Private cognitive intelligence platform. Design, build, deploy, and scale custom AI agents and advanced applications in one unified intelligence platform.', features: ['Build Intelligence', 'Automate Workflows', 'Scale Operations', 'Private & Secure'], reverse: false },
+              { id: 'fluentbridge', name: 'FluentBridge', subtitle: 'Language Learning Platform', tag: 'Education', image: 'assets/product-fluentbridge.jpg', description: 'Learn English. Speak with Confidence. Interactive language learning with AI-powered conversation practice, progress tracking, and personalized curriculum.', features: ['AI Conversations', 'Real-time Feedback', 'Progress Tracking', 'Multilingual Support'], reverse: true },
+              { id: 'zouk', name: 'Zouk', subtitle: 'Skills & Agents System', tag: 'Workflow Automation', image: 'assets/product-zouk.jpg', description: 'AI workflow operating system. 200+ active skills, 60+ specialized agents, and 150+ customizable workflows. Automate complexity and drive outcomes with precision.', features: ['Skill Library', 'Agent Network', 'Workflow Builder', 'Execution Engine'], reverse: false },
+              { id: 'naughtypilot', name: 'Naughty Pilot', subtitle: 'Adult Traffic Software', tag: 'Monetization', image: 'assets/product-naughtypilot.jpg', description: 'Premium adult-growth infrastructure. Advanced targeting, high-converting campaigns, and real-time analytics. More traffic, more leads, more revenue.', features: ['Traffic Generation', 'High-Converting Funnels', 'Precise Targeting', 'Maximized ROI'], reverse: true }].
               map((product) =>
               <div className="product-row" key={product.id} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '60px', alignItems: 'center', ...(product.reverse && { direction: 'rtl' }) }}>
                   <div style={{ direction: 'ltr' }}>
@@ -663,7 +685,7 @@ function LandingPage() {
                     </p>
                   </div>
                   <div className="about-blueprint-panel" style={{ position: 'sticky', top: '100px' }}>
-                    <img src="assets/mvi-blueprint.png" alt="MV1 Blueprint" style={{ width: '100%', borderRadius: 'var(--r-xl)', boxShadow: '0 20px 60px rgba(16,185,129,0.15)' }} />
+                    <img src="assets/mvi-blueprint.jpg" alt="MV1 Blueprint" style={{ width: '100%', borderRadius: 'var(--r-xl)', boxShadow: '0 20px 60px rgba(16,185,129,0.15)' }} />
                   </div>
                 </div>
               </div>
@@ -868,7 +890,7 @@ function LandingPage() {
                   {formStatus.contact === 'sending' ? 'Sending...' : 'Send Message'}
                 </button>
 
-                <p style={{ fontSize: '12px', color: 'var(--text-mute)', marginTop: '12px', marginBottom: '0' }}>
+                <p aria-live="polite" style={{ fontSize: '13px', color: 'var(--text-dim)', marginTop: '12px', marginBottom: '0' }}>
                   {formStatus.contact === 'sent' ? 'Message sent. We will be in touch shortly.' : formStatus.contact === 'error' ? 'Submission failed. Try again in a moment.' : 'We typically respond within 24 hours during business days.'}
                 </p>
               </form>
@@ -977,7 +999,7 @@ function LandingPage() {
                   <li><strong>Opt-Out:</strong> Opt out of marketing communications and certain data processing</li>
                 </ul>
                 <p>
-                  To exercise these rights, contact us at privacy@metallic.v1
+                  To exercise these rights, use <a href="index.html?section=contact">our contact form</a>.
                 </p>
 
                 <h3>8. Cookies and Tracking Technologies</h3>
@@ -1002,7 +1024,7 @@ function LandingPage() {
 
                 <h3>12. Contact Us</h3>
                 <p>
-                  If you have questions about this Privacy Policy or our privacy practices, contact us at privacy@metallic.v1
+                  If you have questions about this Privacy Policy or our privacy practices, use <a href="index.html?section=contact">our contact form</a>.
                 </p>
               </div>
             </div>
@@ -1135,6 +1157,7 @@ function LandingPage() {
                 <h3>14. Governing Law and Dispute Resolution</h3>
                 <p>
                   These Terms of Service are governed by and construed in accordance with applicable law, without regard to conflict of law principles. Any disputes arising from these terms shall be resolved through binding arbitration or litigation as determined by the parties.
+                </p>
 
                 <h3>15. Entire Agreement and Modifications</h3>
                 <p>
@@ -1148,8 +1171,7 @@ function LandingPage() {
 
                 <h3>17. Contact Information</h3>
                 <p>
-                  If you have questions about these Terms of Service, please contact us at legal@metallic.v1
-                </p>
+                  If you have questions about these Terms of Service, please use <a href="index.html?section=contact">our contact form</a>.
                 </p>
               </div>
             </div>
@@ -1159,8 +1181,8 @@ function LandingPage() {
         {/* ── FOOTER WITH LOGO ── */}
         <footer style={{ borderTop: 'none', background: '#000', padding: '80px 0 40px' }}>
           <div className="shell">
-            <div className="footer-logo-wrap" style={{ display: 'flex', justifyContent: 'center', marginBottom: '80px' }}>
-              <img className="footer-logo" src="assets/mv1-footer-logo.png" alt="Metallic V1" style={{ height: '550px', width: 'auto', objectFit: 'contain' }} />
+            <div className="footer-logo-wrap" style={{ display: 'flex', justifyContent: 'center', marginBottom: '32px' }}>
+              <img className="footer-logo" loading="lazy" src="assets/mv1-footer-logo.jpg" alt="Metallic V1" style={{ height: 'auto', width: 'min(100%, 720px)', objectFit: 'contain' }} />
             </div>
             <SiteFooter />
           </div>

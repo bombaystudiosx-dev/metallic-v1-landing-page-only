@@ -291,8 +291,6 @@ function SiteFooter() {
           <span style={{ color: 'var(--text-mute)', fontSize: '12px' }}>© 2026 Metallic.V1</span>
           <a href="index.html?section=terms" style={{ color: 'var(--text-dim)', fontSize: '12px', textDecoration: 'none', transition: 'color 0.15s' }} onMouseEnter={(e) => e.target.style.color = 'var(--text)'} onMouseLeave={(e) => e.target.style.color = 'var(--text-dim)'}>Terms</a>
           <a href="index.html?section=privacy" style={{ color: 'var(--text-dim)', fontSize: '12px', textDecoration: 'none', transition: 'color 0.15s' }} onMouseEnter={(e) => e.target.style.color = 'var(--text)'} onMouseLeave={(e) => e.target.style.color = 'var(--text-dim)'}>Privacy</a>
-          <a href="#" style={{ color: 'var(--text-dim)', fontSize: '12px', textDecoration: 'none', transition: 'color 0.15s' }} onMouseEnter={(e) => e.target.style.color = 'var(--text)'} onMouseLeave={(e) => e.target.style.color = 'var(--text-dim)'}>Security</a>
-          <a href="#" style={{ color: 'var(--text-dim)', fontSize: '12px', textDecoration: 'none', transition: 'color 0.15s' }} onMouseEnter={(e) => e.target.style.color = 'var(--text)'} onMouseLeave={(e) => e.target.style.color = 'var(--text-dim)'}>Status</a>
         </div>
       </div>
     </footer>);

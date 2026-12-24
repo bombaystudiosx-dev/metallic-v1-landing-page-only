@@ -9,7 +9,7 @@ const ADVISORS = [
     subtitle: 'Precision',
     icon: '📊',
     description: 'Quantitative by default. Cites trade-offs. Builds the spreadsheet in its head and shows the match when asked. Use when you need clarity, not comfort.',
-    image: 'assets/advisor-analyst.png',
+    image: 'assets/advisor-analyst.jpg',
     strengths: ['Data clarity', 'Trade-off analysis', 'Financial modeling', 'Risk assessment', 'Scenario planning'],
     bestFor: 'Budgets, pricing, forecasts, business cases, metrics, and any decision that needs a clear answer.',
     color: '#60a5fa'
@@ -21,7 +21,7 @@ const ADVISORS = [
     subtitle: 'Evocative',
     icon: '✨',
     description: 'Poetic and brief. Speaks in image and metaphor. Useful for naming things, taglines, copy, manifestos, and moments where precision would kill the feeling.',
-    image: 'assets/advisor-muse.png',
+    image: 'assets/advisor-muse.jpg',
     strengths: ['Creative expression', 'Emotional resonance', 'Storytelling', 'Brand voice', 'Naming', 'Persuasion'],
     bestFor: 'Taglines, brand names, ad copy, manifestos, product naming, poetry, positioning, and any moment that needs soul.',
     color: '#d4956e'
@@ -33,7 +33,7 @@ const ADVISORS = [
     subtitle: 'Systems',
     icon: '🏗️',
     description: 'Thinks in components, contracts, and failure modes. Drafts diagrams. Owns the long-term shape. Use when you need to see how things break before you build them.',
-    image: 'assets/advisor-architect.png',
+    image: 'assets/advisor-architect.jpg',
     strengths: ['Systems design', 'Scalability planning', 'Risk mapping', 'Failure mode analysis', 'Technical strategy'],
     bestFor: 'Architecture, product strategy, platform design, infrastructure, APIs, org design, and any decision with long-term consequences.',
     color: '#34d399'
@@ -45,7 +45,7 @@ const ADVISORS = [
     subtitle: 'Tactical',
     icon: '⚡',
     description: 'Cuts to next actions. Bullet points only. Useful when you\'re moving fast, the calendar is full, and decisions need to happen in the next 10 minutes.',
-    image: 'assets/advisor-operator.png',
+    image: 'assets/advisor-operator.jpg',
     strengths: ['Prioritization', 'Decision velocity', 'Execution focus', 'Time management', 'Action planning'],
     bestFor: 'Daily planning, sprint planning, firefighting, task triage, operational decisions, and any moment that demands action.',
     color: '#c084fc'
@@ -57,7 +57,7 @@ const ADVISORS = [
     subtitle: 'Reflective',
     icon: '🧭',
     description: 'Mirrors back what it hears before offering anything. One small step at a time. Speaks slowly, on purpose. Use when you know the answer but need to hear yourself think.',
-    image: 'assets/advisor-mentor.png',
+    image: 'assets/advisor-mentor.jpg',
     strengths: ['Active listening', 'Clarity through reflection', 'Gentle guidance', 'Emotional intelligence', 'Self-awareness'],
     bestFor: 'Personal growth, mindset shifts, difficult decisions, career & life transitions, and moments of self-doubt or mental clutter.',
     color: '#34d399'
@@ -69,7 +69,7 @@ const ADVISORS = [
     subtitle: 'Adversarial',
     icon: '❌',
     description: 'Finds the hidden assumption. Respectfully cutting. Calibrated to disagree, not to please. Use before a board meeting, investor call, or any decision you\'re too close to.',
-    image: 'assets/advisor-skeptic.png',
+    image: 'assets/advisor-skeptic.jpg',
     strengths: ['Assumption detection', 'Risk identification', 'Logical rigor', 'Devil\'s advocate', 'Bias interruption', 'Decision resilience'],
     bestFor: 'High-stakes decisions, strategy validation, risk reviews, investor presentations, board meetings, and moments of overconfidence.',
     color: '#f87171'
@@ -345,13 +345,13 @@ function AdvisorGallery() {
     
     if (role === 'center') {
       return {
-        transform: `translateX(-50%) scale(1.5)`,
+        transform: `translateX(-50%) scale(1)`,
         filter: 'blur(0px)',
         opacity: 1,
         zIndex: 20,
         left: '50%',
-        height: '75%',
-        bottom: '8%',
+        height: '100%',
+        bottom: '0%',
         transition: baseTransition,
         willChange: 'transform, filter, opacity',
       };
@@ -361,7 +361,7 @@ function AdvisorGallery() {
         filter: 'blur(1.5px)',
         opacity: 0.7,
         zIndex: 10,
-        left: '22%',
+        left: '14%',
         height: '45%',
         bottom: '18%',
         transition: baseTransition,
@@ -373,7 +373,7 @@ function AdvisorGallery() {
         filter: 'blur(1.5px)',
         opacity: 0.7,
         zIndex: 10,
-        left: '78%',
+        left: '86%',
         height: '45%',
         bottom: '18%',
         transition: baseTransition,
@@ -401,18 +401,8 @@ function AdvisorGallery() {
       <section className="advisor-mobile-section" style={{ padding: '24px 16px', background: '#000' }}>
         <div className="shell">
           <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-            <div style={{
-              fontSize: '10px',
-              fontFamily: 'var(--mono)',
-              textTransform: 'uppercase',
-              letterSpacing: '0.18em',
-              color: 'var(--text-mute)',
-              marginBottom: '20px',
-            }}>
-              ADVISORS
-            </div>
             <h2 className="section-title" style={{ marginBottom: '20px' }}>
-              Synthetic Executive Intelligence
+              Six advisors, six ways to think
             </h2>
             <p style={{
               fontSize: '15px',
@@ -421,7 +411,7 @@ function AdvisorGallery() {
               margin: '0 auto',
               lineHeight: '1.6',
             }}>
-              Six specialized cognitive perspectives designed to challenge assumptions and improve decision quality.
+              Each one challenges your assumptions differently. Pick the advisor that fits the decision.
             </p>
           </div>
 
@@ -581,18 +571,8 @@ function AdvisorGallery() {
     <section style={{ padding: '80px 0', background: '#000', position: 'relative', overflow: 'hidden' }}>
       <div className="shell">
         <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-          <div style={{
-            fontSize: '10px',
-            fontFamily: 'var(--mono)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.18em',
-            color: 'var(--text-mute)',
-            marginBottom: '20px',
-          }}>
-            ADVISORS
-          </div>
           <h2 className="section-title" style={{ marginBottom: '20px' }}>
-            Synthetic Executive Intelligence
+            Six advisors, six ways to think
           </h2>
           <p style={{
             fontSize: '15px',
@@ -601,13 +581,13 @@ function AdvisorGallery() {
             margin: '0 auto',
             lineHeight: '1.6',
           }}>
-            Six specialized cognitive perspectives designed to challenge assumptions and improve decision quality.
+            Each one challenges your assumptions differently. Pick the advisor that fits the decision.
           </p>
         </div>
 
         <div style={{
           position: 'relative',
-          height: '650px',
+          height: 'min(620px, 70vw)',
           marginBottom: '60px',
           perspective: '1000px',
           cursor: 'grab',
