@@ -408,12 +408,32 @@
   .hero-overlay { background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.82) 58%,#000 100%); }
   .hero-h1 { font-size:38px !important; }
 }
+
+/* ── scroll intro + matrix rain ── */
+/* sticky needs the window, not body or #root, to be the scroller */
+html, body, #root { height:auto !important; min-height:100%; }
+body, #root { overflow:visible !important; }
+html { overflow-x:hidden; }
+.intro { position:relative; height:420vh; background:#000; z-index:1; }
+.intro-still { height:100vh; }
+.intro-stage { position:sticky; top:0; height:100vh; height:100dvh; overflow:hidden; }
+.intro-stage canvas { display:block; width:100%; height:100%; }
+.intro-hint { position:absolute; left:0; right:0; bottom:28px; text-align:center; color:#d5dee8; font-size:14px; text-shadow:0 1px 8px #000; transition:opacity .3s; pointer-events:none; }
+.matrix-rain { position:fixed; inset:0; z-index:-1; opacity:.38; pointer-events:none; }
+.page-home .hero-wrap { background:radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,0,0,.85), transparent); padding-top:0; min-height:100vh; justify-content:center; }
+.page-home .hero-inner { display:flex; flex-direction:column; align-items:center; text-align:center; padding:96px 20px; }
+.page-home .hero-ctas { align-items:center !important; width:100%; margin:0 auto; }
+.page-home footer { background:transparent !important; }
+@media (max-width:768px) {
+  .nav-links button { padding:7px 7px !important; font-size:12px !important; }
+}
 </style>
 </head>
 <body>
 <div id="root"></div>
 <script type="text/babel" src="shared.jsx" data-presets="env,react"></script>
 <script type="text/babel" src="advisor-gallery.jsx" data-presets="env,react"></script>
+<script type="text/babel" src="matrix.jsx" data-presets="env,react"></script>
 <script type="text/babel" data-presets="env,react">
 
 
@@ -425,16 +445,6 @@ function LandingPage() {
   const initialSection = new URLSearchParams(window.location.search).get('section') || 'home';
   const [activeSection, setActiveSection] = useState(initialSection);
   const [formStatus, setFormStatus] = useState({});
-  const [isPhone, setIsPhone] = useState(() => window.matchMedia('(max-width:768px)').matches);
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  useEffect(() => {
-    const query = window.matchMedia('(max-width:768px)');
-    const onChange = () => setIsPhone(query.matches);
-    query.addEventListener('change', onChange);
-    return () => query.removeEventListener('change', onChange);
-  }, []);
-
   useEffect(() => {
     const handlePopState = () => {
       setActiveSection(new URLSearchParams(window.location.search).get('section') || 'home');
@@ -481,6 +491,7 @@ function LandingPage() {
   const navLinks = [
   { id: 'home', label: 'Home' },
   { id: 'products', label: 'Products' },
+  { id: 'advisors', label: 'Advisors' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' }];
 
@@ -521,20 +532,18 @@ function LandingPage() {
             )}
           </div>
           <div className="nav-right">
-            <button type="button" className="nav-cta" onClick={() => { navigateSection('home'); setTimeout(() => document.querySelector('.signup-form input')?.focus({ preventScroll: true }), 0); }}>Join waitlist</button>
+            <button type="button" className="nav-cta" onClick={() => { navigateSection('home'); setTimeout(() => document.querySelector('.signup-form input')?.focus(), 100); }}>Join waitlist</button>
           </div>
         </div>
       </nav>
 
-      <div className="page">
+      <div className={activeSection === 'home' ? 'page page-home' : 'page'}>
         {/* ── HOME ── */}
         {activeSection === 'home' &&
         <>
+            <ScrollIntro />
+            <MatrixRain />
             <div className="hero-wrap">
-              <div className="hero-video-bg">
-                <video key={isPhone ? 'm' : 'd'} className={isPhone ? 'hero-video-mobile' : 'hero-video-desktop'} src={isPhone ? 'assets/hero-mobile.mp4' : 'assets/hero.mp4'} autoPlay={!reduceMotion} loop muted playsInline preload="auto" aria-hidden="true" onCanPlay={(e) => { if (reduceMotion) return; e.currentTarget.muted = true; e.currentTarget.play().catch(() => {}); }} />
-              </div>
-              <div className="hero-overlay" />
               <div className="hero-inner" style={{ position: "relative", zIndex: 2 }}>
                 <h1 className="hero-h1">
                   Synthetic Executive<br />
@@ -604,10 +613,11 @@ function LandingPage() {
               </div>
             </div>
 
-            {/* Advisor Gallery */}
-            <AdvisorGallery />
           </>
         }
+
+        {/* ── ADVISORS ── */}
+        {activeSection === 'advisors' && <AdvisorGallery />}
 
         {/* ── PRODUCTS ── */}
         {activeSection === 'products' &&
@@ -616,14 +626,12 @@ function LandingPage() {
             <div className="section-label">PRODUCTS</div>
             <h2 className="section-title">Enterprise AI Platforms</h2>
             <p className="text-content" style={{ maxWidth: '700px', marginBottom: '80px' }}>
-              Four specialized systems built for founders, operators, and enterprises who demand precision, control, and measurable impact.
+              Specialized systems built for founders, operators, and enterprises who demand precision, control, and measurable impact.
             </p>
 
             <div className="products-list" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '80px', marginBottom: '60px' }}>
               {[
               { id: 'metallic', name: 'Metallic.V1', subtitle: 'Elite Cognitive Builder', tag: 'Private Build', image: 'assets/product-metallic.jpg', description: 'Private cognitive intelligence platform. Design, build, deploy, and scale custom AI agents and advanced applications in one unified intelligence platform.', features: ['Build Intelligence', 'Automate Workflows', 'Scale Operations', 'Private & Secure'], reverse: false },
-              { id: 'fluentbridge', name: 'FluentBridge', subtitle: 'Language Learning Platform', tag: 'Education', image: 'assets/product-fluentbridge.jpg', description: 'Learn English. Speak with Confidence. Interactive language learning with AI-powered conversation practice, progress tracking, and personalized curriculum.', features: ['AI Conversations', 'Real-time Feedback', 'Progress Tracking', 'Multilingual Support'], reverse: true },
-              { id: 'zouk', name: 'Zouk', subtitle: 'Skills & Agents System', tag: 'Workflow Automation', image: 'assets/product-zouk.jpg', description: 'AI workflow operating system. 200+ active skills, 60+ specialized agents, and 150+ customizable workflows. Automate complexity and drive outcomes with precision.', features: ['Skill Library', 'Agent Network', 'Workflow Builder', 'Execution Engine'], reverse: false },
               { id: 'naughtypilot', name: 'Naughty Pilot', subtitle: 'Adult Traffic Software', tag: 'Monetization', image: 'assets/product-naughtypilot.jpg', description: 'Premium adult-growth infrastructure. Advanced targeting, high-converting campaigns, and real-time analytics. More traffic, more leads, more revenue.', features: ['Traffic Generation', 'High-Converting Funnels', 'Precise Targeting', 'Maximized ROI'], reverse: true }].
               map((product) =>
               <div className="product-row" key={product.id} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '60px', alignItems: 'center', ...(product.reverse && { direction: 'rtl' }) }}>
