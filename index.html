@@ -414,15 +414,13 @@
 html, body, #root { height:auto !important; min-height:100%; }
 body, #root { overflow:visible !important; }
 html { overflow-x:hidden; }
+.page-home .hero-wrap { z-index:0; }
 .intro { position:relative; height:420vh; background:#000; z-index:1; }
 .intro-still { height:100vh; }
 .intro-stage { position:sticky; top:0; height:100vh; height:100dvh; overflow:hidden; }
 .intro-stage canvas { display:block; width:100%; height:100%; }
 .intro-hint { position:absolute; left:0; right:0; bottom:28px; text-align:center; color:#d5dee8; font-size:14px; text-shadow:0 1px 8px #000; transition:opacity .3s; pointer-events:none; }
 .matrix-rain { position:fixed; inset:0; z-index:-1; opacity:.38; pointer-events:none; }
-.page-home .hero-wrap { background:radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,0,0,.85), transparent); padding-top:0; min-height:100vh; justify-content:center; }
-.page-home .hero-inner { display:flex; flex-direction:column; align-items:center; text-align:center; padding:96px 20px; }
-.page-home .hero-ctas { align-items:center !important; width:100%; margin:0 auto; }
 .page-home footer { background:transparent !important; }
 @media (max-width:768px) {
   .nav-links button { padding:7px 7px !important; font-size:12px !important; }
@@ -544,6 +542,12 @@ function LandingPage() {
             <ScrollIntro />
             <MatrixRain />
             <div className="hero-wrap">
+              <div className="hero-video-bg">
+                {['desktop', 'mobile'].filter((kind) => (kind === 'mobile') === window.matchMedia('(max-width:768px)').matches).map((kind) =>
+                <video key={kind} className={`hero-video-${kind}`} src={kind === 'mobile' ? 'assets/hero-mobile.mp4' : 'assets/hero.mp4'} autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches} loop muted playsInline preload="metadata" aria-hidden="true" />
+                )}
+              </div>
+              <div className="hero-overlay" />
               <div className="hero-inner" style={{ position: "relative", zIndex: 2 }}>
                 <h1 className="hero-h1">
                   Synthetic Executive<br />
