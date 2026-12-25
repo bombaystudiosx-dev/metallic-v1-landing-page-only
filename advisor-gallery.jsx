@@ -36,7 +36,7 @@ const ADVISORS = [
     image: 'assets/advisor-architect.jpg',
     strengths: ['Systems design', 'Scalability planning', 'Risk mapping', 'Failure mode analysis', 'Technical strategy'],
     bestFor: 'Architecture, product strategy, platform design, infrastructure, APIs, org design, and any decision with long-term consequences.',
-    color: '#34d399'
+    color: '#22a06b'
   },
   {
     id: 'operator',
@@ -60,7 +60,7 @@ const ADVISORS = [
     image: 'assets/advisor-mentor.jpg',
     strengths: ['Active listening', 'Clarity through reflection', 'Gentle guidance', 'Emotional intelligence', 'Self-awareness'],
     bestFor: 'Personal growth, mindset shifts, difficult decisions, career & life transitions, and moments of self-doubt or mental clutter.',
-    color: '#34d399'
+    color: '#22a06b'
   },
   {
     id: 'skeptic',
@@ -107,7 +107,7 @@ function ExpandedAdvisor({ advisor, onClose }) {
         style={{
           position: 'relative',
           background: '#000',
-          border: '1px solid rgba(52, 211, 153, 0.2)',
+          border: '1px solid rgba(34,160,107, 0.2)',
           borderRadius: '16px',
           maxWidth: '900px',
           width: '100%',
@@ -632,7 +632,7 @@ function AdvisorGallery() {
                     height: '100%',
                     borderRadius: 'var(--r-xl)',
                     overflow: 'hidden',
-                    border: '1px solid rgba(52, 211, 153, 0.2)',
+                    border: '1px solid rgba(34,160,107, 0.2)',
                     background: '#0a0a0a',
                   }}
                 >

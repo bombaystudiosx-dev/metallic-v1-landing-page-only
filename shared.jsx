@@ -40,8 +40,8 @@ function BrandMark({ size = 24 }) {
           <stop offset="100%" stopColor="#1a2030" />
         </linearGradient>
         <linearGradient id="bm2" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0%" stopColor="#10b981" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#34d399" stopOpacity="0" />
+          <stop offset="0%" stopColor="#0f7a4a" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#22a06b" stopOpacity="0" />
         </linearGradient>
         <filter id="bmglow">
           <feGaussianBlur stdDeviation="1.5" result="blur" />
@@ -49,7 +49,7 @@ function BrandMark({ size = 24 }) {
         </filter>
       </defs>
       <path d="M22 3 L40 38 H4 Z" fill="url(#bm1)" stroke="#2a3848" strokeWidth="0.8" />
-      <path d="M13 30 L22 15 L31 30 L26.5 30 L22 22 L17.5 30 Z" fill="#04080f" stroke="#34d399" strokeWidth="0.7" filter="url(#bmglow)" opacity="0.95" />
+      <path d="M13 30 L22 15 L31 30 L26.5 30 L22 22 L17.5 30 Z" fill="#04080f" stroke="#22a06b" strokeWidth="0.7" filter="url(#bmglow)" opacity="0.95" />
       <line x1="4" y1="38" x2="40" y2="38" stroke="url(#bm2)" strokeWidth="1.4" />
     </svg>);
 
@@ -134,7 +134,7 @@ function AppSidebar({ active }) {
 /* =========================================================
    SPARKLINE
    ========================================================= */
-function Spark({ data, color = "#34d399", h = 32 }) {
+function Spark({ data, color = "#22a06b", h = 32 }) {
   const mx = Math.max(...data),mn = Math.min(...data);
   const W = 100;
   const pts = data.map((v, i) => {
@@ -167,7 +167,7 @@ function NeuralCanvas() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     let raf, w, h;
-    const EM = "#10b981",EM2 = "#34d399",DIM = "rgba(16,185,129,";
+    const EM = "#0f7a4a",EM2 = "#22a06b",DIM = "rgba(15,122,74,";
 
     const nodes = [];
     const packets = [];
@@ -219,7 +219,7 @@ function NeuralCanvas() {
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(16,185,129,${alpha})`;
+            ctx.strokeStyle = `rgba(15,122,74,${alpha})`;
             ctx.lineWidth = 0.6;
             ctx.stroke();
 
@@ -250,7 +250,7 @@ function NeuralCanvas() {
         const pulse = 0.5 + 0.5 * Math.sin(n.pulse);
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(52,211,153,${0.4 + pulse * 0.4})`;
+        ctx.fillStyle = `rgba(34,160,107,${0.4 + pulse * 0.4})`;
         ctx.fill();
       }
 

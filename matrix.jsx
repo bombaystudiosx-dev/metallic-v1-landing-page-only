@@ -92,7 +92,7 @@ function MatrixRain() {
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.font = `${size}px monospace`;
       drops.forEach((y, col) => {
-        ctx.fillStyle = Math.random() > 0.97 ? '#d1fae5' : '#22c55e';
+        ctx.fillStyle = Math.random() > 0.97 ? '#86d9b0' : '#15803d';
         ctx.fillText(glyphs[(Math.random() * glyphs.length) | 0], col * size, y * size);
         drops[col] = y * size > canvas.height && Math.random() > 0.975 ? 0 : y + 1;
       });
